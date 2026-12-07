@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11111b">
+<title>Несколько вопросов</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0d16;--card:#171725;--muted:#a5a4b8;--accent:#c5a3ff;--accent2:#f2a9c8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#302346 0,transparent 42%),radial-gradient(ellipse at 100% 80%,#382033 0,transparent 38%),var(--bg);color:#f7f3ff;font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;padding:32px 16px}
+main{width:min(760px,100%);margin:0 auto}
+header{text-align:center;margin:22px 0 30px}
+.eyebrow{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:11px;font-weight:700}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.12;margin:12px 0;color:#fff}
+.subtitle{color:var(--muted);max-width:520px;margin:0 auto}
+form{display:grid;gap:14px}
+.question{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid rgba(210,190,255,.13);border-radius:20px;padding:20px;box-shadow:0 12px 35px rgba(0,0,0,.14)}
+.number{display:inline-grid;place-items:center;width:29px;height:29px;border-radius:10px;background:rgba(197,163,255,.14);color:var(--accent);font-weight:750;font-size:13px;margin-bottom:10px}
+label{display:block;font-weight:650;font-size:16px;margin-bottom:12px}
+textarea{display:block;width:100%;min-height:88px;resize:vertical;border-radius:13px;border:1px solid #39364d;background:#10101a;color:#fff;padding:13px 14px;font:inherit;outline:none;transition:.2s}
+textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(197,163,255,.13)}
+textarea::placeholder{color:#77758a}
+.note{color:var(--muted);font-size:13px;margin:8px 2px 0}
+button{border:0;border-radius:15px;padding:16px 20px;background:linear-gradient(100deg,#b99af4,#edacd0);color:#1b1424;font:750 16px system-ui;cursor:pointer;box-shadow:0 10px 28px rgba(194,157,240,.2);transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.07);transform:translateY(-1px)}
+button:disabled{opacity:.6;cursor:wait;transform:none}
+.status{min-height:24px;text-align:center;color:var(--muted);font-size:14px}
+footer{text-align:center;color:#77758a;font-size:12px;margin:20px 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="eyebrow">немного искренности</div>
+  <h1>Несколько вопросов</h1>
+  <p class="subtitle">Ответь так, как действительно думаешь. Здесь нет правильных или неправильных ответов — важна только честность.</p>
+</header>
+<form id="answersForm">
+  <section class="question"><div class="number">01</div><label for="q1">По-настоящему ли ты любила меня в 2025 году?</label><textarea id="q1" name="По-настоящему ли ты любила меня в 2025 году?" placeholder="Твой ответ..."></textarea></section>
+  <section class="question"><div class="number">02</div><label for="q2">Тебе нравится ли сейчас гулять со мной или проводить время вместе?</label><textarea id="q2" name="Тебе нравится ли сейчас гулять со мной или проводить время вместе?" placeholder="Твой ответ..."></textarea></section>
+  <section class="question"><div class="number">03</div><label for="q3">Если не брать интернет-друзей в счёт, на каком месте я у тебя?</label><textarea id="q3" name="Если не брать интернет-друзей в счёт, на каком месте я у тебя?" placeholder="Твой ответ..."></textarea></section>
+  <section class="question"><div class="number">04</div><label for="q4">Считаешь ли ты Катю плохой, навязчивой или раздражающей?</label><textarea id="q4" name="Считаешь ли ты Катю плохой, навязчивой или раздражающей?" placeholder="Твой ответ..."></textarea></section>
+  <section class="question"><div class="number">05</div><label for="q5">Кого считаешь лучше: меня или Кирилла?</label><textarea id="q5" name="Кого считаешь лучше: меня или Кирилла?" placeholder="Твой ответ..."></textarea></section>
+  <section class="question"><div class="number">06</div><label for="q6">Самый неловкий вопрос, наверное: ты не против обниматься?</label><textarea id="q6" name="Самый неловкий вопрос, наверное: ты не против обниматься?" placeholder="Твой ответ..."></textarea></section>
+  <section class="question"><div class="number">07</div><label for="q7">Что ты чувствовала в день нашей ссоры летом?</label><textarea id="q7" name="Что ты чувствовала в день нашей ссоры летом?" placeholder="Твой ответ..."></textarea></section>
+  <section class="question"><div class="number">08</div><label for="q8">Кирюша дебил?</label><textarea id="q8" name="Кирюша дебил?" placeholder="Твой ответ..."></textarea></section>
+  <p class="note">Ответы отправятся автору этой анкеты на почту. Не указывай пароли, адреса и другую личную или секретную информацию.</p>
+  <button id="sendBtn" type="submit">Отправить ответы ↗</button>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+</form>
+<footer>Спасибо, что ответила честно ✦</footer>
+</main>
+<script>
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbzsGKR2PZw8I9cAOXyCbgOFNxZsCZ9EogkR8KFWobHW7RJ0mFSa-W4OBPfmhjy5BY_WFQ/exec";
+const form = document.getElementById('answersForm');
+const btn = document.getElementById('sendBtn');
+const statusEl = document.getElementById('status');
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (ENDPOINT.startsWith("ВСТАВЬ_")) {
+    statusEl.textContent = "Сначала нужно вставить URL веб-приложения в файл index.html.";
+    return;
+  }
+  const answers = [...form.querySelectorAll('textarea')].map((field, i) => ({
+    question: field.name,
+    answer: field.value.trim() || "Ответ не указан"
+  }));
+  btn.disabled = true;
+  statusEl.textContent = "Отправляем ответы…";
+  try {
+    await fetch(ENDPOINT, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type":"text/plain;charset=utf-8"},
+      body: JSON.stringify({answers, submittedAt: new Date().toLocaleString('ru-RU')})
+    });
+    statusEl.textContent = "Запрос отправлен. Спасибо за ответы!";
+    form.reset();
+  } catch (error) {
+    statusEl.textContent = "Не удалось отправить. Проверь подключение и попробуй ещё раз.";
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
